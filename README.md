@@ -1,9 +1,10 @@
-# TRNCH: Robinhood Chain MCP server
+# Trnch: Robinhood Chain rug checker and MCP server
 
 [![TRNCH MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/fun.trnch/trnch/badges/score.svg)](https://glama.ai/mcp/connectors/fun.trnch/trnch)
 
-**Robinhood Chain MCP server for AI agents: memecoin trading, rug and honeypot checks, best route.** Trade new Robinhood Chain tokens (chainId 4663) from your agent through [TRNCH](https://trnch.fun): a non-custodial trading terminal with a live feed of screened launches.
+**Robinhood Chain MCP server for AI agents: rug checker, honeypot checker, memecoin trading, best DEX route.** Trade new Robinhood Chain tokens (chainId 4663) from your agent through [TRNCH](https://trnch.fun): a non-custodial trading terminal with a live feed of screened launches.
 
+- **Rug checker**: `trnch_check` tells any agent, without a key, whether a Robinhood Chain token is kept out by TIA (rug, honeypot, scam contract, heavy sell tax, copycat, dump) and its public risk category. A signal, never a guarantee. Every decision is public at <https://trnch.fun/tia>.
 - **The Heat**: new tokens, ranked live a few seconds after their pool is created.
 - **TIA (Trnch Intelligence Agency)**: screens every launch before it reaches the feed. Rugs, honeypots, scam contracts, heavy sell taxes and copycats are kept out, and the API refuses to trade them.
 - **Best route**: each swap is quoted across six routers (KyberSwap, LI.FI, Uniswap, 0x, SushiSwap, 1inch). The best return is built as a transaction your wallet signs. TRNCH never holds funds or keys.
@@ -32,7 +33,7 @@ Claude Desktop, Cursor or any MCP client that supports remote servers:
 }
 ```
 
-`trnch_stats` and the two `trnch_register` tools work without a key.
+`trnch_check`, `trnch_stats` and the two `trnch_register` tools work without a key.
 
 Stdio-only client: run the bridge (Node 18+, no dependencies), or `docker build -t trnch-mcp .`
 
@@ -56,6 +57,7 @@ Ready-made integrations in [`integrations/`](integrations): an [ElizaOS plugin](
 
 | Tool | What it does |
 |---|---|
+| `trnch_check` | Is this Robinhood Chain token a rug? TIA verdict and public risk category for any token address (no key) |
 | `trnch_stats` | Public live numbers (no key) |
 | `trnch_register_message` | Returns the message your wallet signs to get a key |
 | `trnch_register` | Sends the signature and returns the API key (shown once) |

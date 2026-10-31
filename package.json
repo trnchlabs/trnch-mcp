@@ -1,6 +1,6 @@
 {
   "name": "trnch-mcp",
-  "version": "1.0.3",
+  "version": "1.1.0",
   "description": "Robinhood Chain MCP server for AI agents: trade new Robinhood Chain memecoins through TRNCH with rug and honeypot checks and the best route across six routers. Non-custodial.",
   "type": "module",
   "bin": {
@@ -21,7 +21,11 @@
     "dex-aggregator",
     "rug-check",
     "memecoin",
-    "trnch"
+    "trnch",
+    "rug-checker",
+    "honeypot-checker",
+    "token-scanner",
+    "scam-detector"
   ],
   "homepage": "https://trnch.fun/bot",
   "files": [
