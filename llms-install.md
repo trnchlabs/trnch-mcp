@@ -22,12 +22,15 @@ If the client only supports stdio servers, use the bridge in this repository (No
 {
   "mcpServers": {
     "trnch": {
-      "command": "node",
-      "args": ["/absolute/path/to/trnch-mcp/stdio.mjs"]
+      "command": "npx",
+      "args": ["-y", "github:isonips/trnch-mcp"],
+      "env": { "TRNCH_API_KEY": "" }
     }
   }
 }
 ```
+
+Leave `TRNCH_API_KEY` empty for `trnch_check` and `trnch_stats`.
 
 ## 2. Check it works (no key)
 
