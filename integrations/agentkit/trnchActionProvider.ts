@@ -38,7 +38,7 @@ interface BuiltSwap {
 
 /**
  * TrnchActionProvider trades new Robinhood Chain tokens through TRNCH (https://trnch.fun):
- * a live feed of launches screened by TIA and the best route across six routers. Non-custodial.
+ * a live feed of launches screened by Trnch and the best route across eight routers. Non-custodial.
  */
 export class TrnchActionProvider extends ActionProvider<EvmWalletProvider> {
   #apiKey: string | undefined;
@@ -65,7 +65,7 @@ export class TrnchActionProvider extends ActionProvider<EvmWalletProvider> {
   @CreateAction({
     name: "get_trnch_stats",
     description: `
-This tool returns TRNCH live numbers for the last 24 hours on Robinhood Chain: tokens spotted, tokens kept out as High risk by TIA, rugs detected, median detection delay in seconds and the bot fee. No API key needed.`,
+This tool returns TRNCH live numbers for the last 24 hours on Robinhood Chain: tokens spotted, tokens kept out as High risk by Trnch, rugs detected, median detection delay in seconds and the bot fee. No API key needed.`,
     schema: GetTrnchStatsSchema,
   })
   async getStats(
@@ -85,7 +85,7 @@ This tool returns TRNCH live numbers for the last 24 hours on Robinhood Chain: t
   @CreateAction({
     name: "get_trnch_heat",
     description: `
-This tool returns the TRNCH Heat: new Robinhood Chain tokens screened by TIA (rugs, honeypots, scam contracts, heavy sell taxes and copycats are kept out), ranked live.
+This tool returns the TRNCH Heat: new Robinhood Chain tokens screened by Trnch (rugs, honeypots, scam contracts, heavy sell taxes and copycats are kept out), ranked live.
 
 Each token has an opaque id to pass to trnch_buy or trnch_sell, with price, liquidity, volume and price changes. The "new" list holds just-spotted tokens, not yet screened (higher risk).
 Pass nextSince back as since to get only new entries.`,
@@ -114,8 +114,8 @@ Pass nextSince back as since to get only new entries.`,
     description: `
 This tool buys a Robinhood Chain token through TRNCH, paid in USDG.
 
-It quotes six routers (KyberSwap, LI.FI, Uniswap, 0x, SushiSwap, 1inch), sends the approval if needed, then the swap from this wallet, and returns the transaction hash.
-Tokens kept out by TIA are refused. The 0.5% TRNCH fee is already deducted from the quote.
+It quotes eight routers (KyberSwap, LI.FI, Uniswap, 0x, SushiSwap, 1inch, Velora, Nordstern), sends the approval if needed, then the swap from this wallet, and returns the transaction hash.
+Tokens kept out by Trnch are refused. The TRNCH fee (0.25% standard) is already deducted from the quote.
 Inputs: tokenId (from get_trnch_heat) or token (address), amountUsd, optional slippageBps.`,
     schema: TrnchBuySchema,
   })
@@ -149,8 +149,8 @@ Inputs: tokenId (from get_trnch_heat) or token (address), amountUsd, optional sl
   @CreateAction({
     name: "trnch_sell",
     description: `
-This tool sells a Robinhood Chain token for USDG through TRNCH: a percent of this wallet's balance, best route across six routers, approval and swap sent from this wallet. Returns the transaction hash.
-The 0.5% TRNCH fee is already deducted from the quote.
+This tool sells a Robinhood Chain token for USDG through TRNCH: a percent of this wallet's balance, best route across eight routers, approval and swap sent from this wallet. Returns the transaction hash.
+The TRNCH fee (0.25% standard) is already deducted from the quote.
 Inputs: tokenId (from get_trnch_heat) or token (address), percent, optional slippageBps.`,
     schema: TrnchSellSchema,
   })

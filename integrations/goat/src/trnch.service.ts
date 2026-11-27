@@ -59,7 +59,7 @@ export class TrnchService {
     @Tool({
         name: "trnch_get_stats",
         description:
-            "Get TRNCH live numbers for the last 24 hours: tokens spotted on Robinhood Chain, tokens kept out as High risk by TIA, rugs detected, median detection delay and the bot fee. No key needed.",
+            "Get TRNCH live numbers for the last 24 hours: tokens spotted on Robinhood Chain, tokens kept out as High risk by Trnch, rugs detected, median detection delay and the bot fee. No key needed.",
     })
     async getStats(_walletClient: EVMWalletClient, _parameters: EmptyParameters) {
         return this.request("/stats");
@@ -68,7 +68,7 @@ export class TrnchService {
     @Tool({
         name: "trnch_get_heat",
         description:
-            "Get the TRNCH Heat: new Robinhood Chain tokens screened by TIA (rugs, honeypots, scam contracts, heavy sell taxes and copycats kept out), ranked live. Each token has an opaque id to pass to trnch_buy or trnch_sell, with price, liquidity, volume and price changes. The new list holds just-spotted tokens, not yet screened.",
+            "Get the TRNCH Heat: new Robinhood Chain tokens screened by Trnch (rugs, honeypots, scams and copycats kept out), ranked live. Each token has an opaque id to pass to trnch_buy or trnch_sell, with price, liquidity, volume and price changes. The new list holds just-spotted tokens, not yet screened.",
     })
     async getHeat(walletClient: EVMWalletClient, parameters: GetHeatParameters) {
         const key = await this.key(walletClient);
@@ -79,7 +79,7 @@ export class TrnchService {
     @Tool({
         name: "trnch_buy",
         description:
-            "Buy a Robinhood Chain token through TRNCH with USDG: quotes six routers (KyberSwap, LI.FI, Uniswap, 0x, SushiSwap, 1inch), sends the approval if needed and the swap from this wallet, and returns the transaction hash. Tokens kept out by TIA are refused. 0.5% fee, already deducted from the quote.",
+            "Buy a Robinhood Chain token through TRNCH with USDG: quotes eight routers (KyberSwap, LI.FI, Uniswap, 0x, SushiSwap, 1inch, Velora, Nordstern), sends the approval if needed and the swap from this wallet, and returns the transaction hash. Tokens kept out by Trnch are refused. 0.25% standard fee, already deducted from the quote.",
     })
     async buy(walletClient: EVMWalletClient, parameters: BuyParameters) {
         const key = await this.key(walletClient);
@@ -94,7 +94,7 @@ export class TrnchService {
     @Tool({
         name: "trnch_sell",
         description:
-            "Sell a Robinhood Chain token for USDG through TRNCH: a percent of this wallet's balance, best route across six routers, approval and swap sent from this wallet. Returns the transaction hash. 0.5% fee, already deducted from the quote.",
+            "Sell a Robinhood Chain token for USDG through TRNCH: a percent of this wallet's balance, best route across eight routers, approval and swap sent from this wallet. Returns the transaction hash. 0.25% standard fee, already deducted from the quote.",
     })
     async sell(walletClient: EVMWalletClient, parameters: SellParameters) {
         const key = await this.key(walletClient);

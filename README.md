@@ -2,15 +2,16 @@
 
 [![TRNCH MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/fun.trnch/trnch/badges/score.svg)](https://glama.ai/mcp/connectors/fun.trnch/trnch)
 
-**Robinhood Chain MCP server for AI agents: rug checker, honeypot checker, memecoin trading, best DEX route.** Trade new Robinhood Chain tokens (chainId 4663) from your agent through [TRNCH](https://trnch.fun): a non-custodial trading terminal with a live feed of screened launches.
+**Robinhood Chain MCP server for AI agents: rug checker, wallet scan, alerts, Earn and best-route swaps.** Check and trade Robinhood Chain tokens (chainId 4663) from your agent through [TRNCH](https://trnch.fun): a non-custodial trading terminal with a live feed of screened launches.
 
-- **Rug checker**: `trnch_check` tells any agent, without a key, whether a Robinhood Chain token is kept out by TIA (rug, honeypot, scam contract, heavy sell tax, copycat, dump) and its public risk category. A signal, never a guarantee. Every decision is public at <https://trnch.fun/tia>.
+- **Rug checker**: `trnch_check` tells any agent, without a key, whether a Robinhood Chain token is kept out by Trnch and its public risk category. A signal, never a guarantee. Every decision is public at <https://trnch.fun/tia>.
+- **Wallet scan**: `trnch_scan_wallet` checks everything a wallet holds, no key.
 - **The Heat**: new tokens, ranked live a few seconds after their pool is created.
-- **TIA (Trnch Intelligence Agency)**: screens every launch before it reaches the feed. Rugs, honeypots, scam contracts, heavy sell taxes and copycats are kept out, and the API refuses to trade them.
-- **Best route**: each swap is quoted across six routers (KyberSwap, LI.FI, Uniswap, 0x, SushiSwap, 1inch). The best return is built as a transaction your wallet signs. TRNCH never holds funds or keys.
-- **0.5% fee** per swap, already deducted from the amounts returned.
+- **Alerts**: a signed webhook when a token a wallet holds is newly flagged.
+- **Earn**: lend and borrow USDG on Morpho markets on Robinhood Chain. Rates are variable and liquidation applies.
+- **Best route**: each swap is quoted across eight routers (KyberSwap, LI.FI, Uniswap, 0x, SushiSwap, 1inch, Velora, Nordstern). The best return is built as a transaction your wallet signs. TRNCH never holds funds or keys.
 
-Live numbers, no key: <https://trnch.fun/api/bot/v1/stats>. It returns tokens spotted, tokens kept out as High risk, rugs detected and the median detection delay, all over the last 24 hours.
+Live numbers, no key: <https://trnch.fun/api/bot/v1/stats>.
 
 ## Connect
 
@@ -33,7 +34,7 @@ Claude Desktop, Cursor or any MCP client that supports remote servers:
 }
 ```
 
-`trnch_check`, `trnch_stats` and the two `trnch_register` tools work without a key.
+The free tools and the two `trnch_register` tools work without a key.
 
 Stdio-only client: run the bridge (Node 18+, no dependencies), or `docker build -t trnch-mcp .`
 
@@ -42,7 +43,7 @@ Stdio-only client: run the bridge (Node 18+, no dependencies), or `docker build 
   "mcpServers": {
     "trnch": {
       "command": "npx",
-      "args": ["-y", "github:isonips/trnch-mcp"],
+      "args": ["-y", "github:trnchlabs/trnch-mcp"],
       "env": { "TRNCH_API_KEY": "trnch_bot_YOUR_KEY" }
     }
   }
@@ -55,17 +56,36 @@ Ready-made integrations in [`integrations/`](integrations): an [ElizaOS plugin](
 
 ## Tools
 
-| Tool | What it does |
-|---|---|
-| `trnch_check` | Is this Robinhood Chain token a rug? TIA verdict and public risk category for any token address (no key) |
-| `trnch_stats` | Public live numbers (no key) |
-| `trnch_register_message` | Returns the message your wallet signs to get a key |
-| `trnch_register` | Sends the signature and returns the API key (shown once) |
-| `trnch_heat` | The live Heat: screened tokens as opaque ids with market numbers, plus newly spotted ones |
-| `trnch_quote` | Quotes a swap across six routers |
-| `trnch_buy` | Buys a token: `tokenId` (from the Heat) or `token`, and `amountUsd` paid in USDG. Returns the transaction to sign |
-| `trnch_sell` | Sells a token for USDG: `percent` of your balance or `amount` |
-| `trnch_confirm` | Optional: reports the tx hash so the volume counts for your TRNCH account |
+| Tool | Key | What it does |
+|---|---|---|
+| `trnch_check` | no | Rug and honeypot check of any Robinhood Chain token: status, public risk category, copycat link |
+| `trnch_scan_wallet` | no | Checks every ERC-20 a wallet holds in one call, flagged tokens first, with `canSell` and a sell hint |
+| `trnch_top_24h` | no | Best tokens that entered the Heat in the last 24 hours |
+| `trnch_stats` | no | Live public numbers for the last 24 hours |
+| `trnch_quote` | no | Quote a pair across eight routers, net of the Trnch fee |
+| `earn_markets` | no | Morpho markets lending USDG on Robinhood Chain, and the USDG vaults when open |
+| `earn_position` | no | Earn positions of a wallet, read on chain |
+| `earn_quote` | no | Summary of a borrow, a deposit or a Multiply before building it |
+| `trnch_register_message` | no | Message your wallet signs to get a key |
+| `trnch_register` | no | Sends the signature, returns the key (shown once) |
+| `trnch_heat` | yes | The live Heat: screened tokens as opaque ids with market numbers, plus newly spotted ones |
+| `trnch_buy` | yes | Build a buy (`tokenId` or `token`, `amountUsd` paid in USDG): returns the transaction to sign |
+| `trnch_sell` | yes | Build a sell for USDG, by `percent` or `amount` |
+| `trnch_confirm` | yes | Optional: report the tx hash so the volume counts for your Trnch account |
+| `trnch_alerts_subscribe` | yes | Signed webhook when a token a wallet holds is newly flagged |
+| `trnch_alerts_list` | yes | List your alert subscriptions |
+| `trnch_alerts_unsubscribe` | yes | Remove an alert subscription |
+| `earn_build` | yes | Build an Earn action (deposit, withdraw, borrow, repay, collateral, Multiply, vaults) for your wallet to sign |
+| `trnch_partner_fee_get` | partner | Read a partner's default integrator fee |
+| `trnch_partner_fee_set` | partner | Set it, 0 to 100 basis points |
+
+Every trade and Earn call returns transactions for your wallet to sign. Nothing is sent by Trnch.
+
+## Fees
+
+Swaps through the MCP server and the Bot API: 0.25% standard, 0.10% between major assets, 0.05% between a Stock Token and a major asset, 0.50% for tokens under 24 h old or with no known launch time. The rate is returned as `feeBps` and is already deducted from quotes.
+
+A Trnch partner can add an integrator fee (`integratorFeeBps`, 0 to 100 basis points, or its default fee with the `X-Trnch-Partner-Key` header). It is added to the Trnch fee and paid to the partner through the partner program once the swap is confirmed on chain.
 
 ## Get a key (no browser)
 
@@ -73,19 +93,22 @@ Ready-made integrations in [`integrations/`](integrations): an [ElizaOS plugin](
 2. Sign `message` with that wallet using `personal_sign`. No funds move.
 3. Call `POST /register` with `{ wallet, message, signature }`. It returns your `trnch_bot_...` key.
 
-The wallet needs 10 USDG or 0.004 ETH on Robinhood Chain (chainId 4663). Up to 3 keys per wallet.
+Up to 3 keys per wallet.
 
 See [`examples/agent.ts`](examples/agent.ts) for a full example: key, Heat, buy, sign.
 
 ## Limits
 
 - 60 calls per minute per key, 30 of which can be quotes, buys or sells.
-- Building more than 8 swaps without sending any transaction pauses building for that wallet for up to 24 hours.
 - A token TRNCH refuses returns `409 token not tradable through TRNCH`.
 
 ## Links
 
+- Agents: <https://trnch.fun/agents>
+- Docs: <https://docs.trnch.fun>
+- Contracts: <https://github.com/trnchlabs/trnch-contracts>
 - Bot API docs: <https://trnch.fun/bot>
+- OpenAPI: <https://trnch.fun/openapi.json>
 - Agent guide: <https://trnch.fun/skill.md>
 - Official MCP registry: `fun.trnch/trnch`
 - Terms: <https://docs.trnch.fun/legal/terms>. TRNCH data is licensed for trading through TRNCH only.

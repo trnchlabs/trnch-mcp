@@ -7,7 +7,7 @@
 
 # TRNCH GOAT Plugin
 
-Trade new Robinhood Chain tokens through [TRNCH](https://trnch.fun): a live feed of launches screened by TIA (rugs, honeypots, scam contracts, heavy sell taxes and copycats kept out) and the best route across six routers. Non-custodial: every transaction is sent by your wallet.
+Trade new Robinhood Chain tokens through [TRNCH](https://trnch.fun): a live feed of launches screened by Trnch (rugs, honeypots, scams and copycats kept out) and the best route across eight routers. Non-custodial: every transaction is sent by your wallet.
 
 ## Installation
 ```bash
@@ -35,7 +35,7 @@ Shipping an agent to others? Set `ref` to your TRNCH referral code: every swap m
 ## Tools
 1. `trnch_get_stats`: live numbers (tokens spotted, kept out, rugs detected, median detection delay)
 2. `trnch_get_heat`: the live feed of screened launches
-3. `trnch_buy`: buy a token with USDG, best of six routers
+3. `trnch_buy`: buy a token with USDG, best of eight routers
 4. `trnch_sell`: sell a percent of the balance for USDG
 
-0.5% fee per swap, already deducted from the quotes. Docs: https://trnch.fun/bot
+0.25% standard fee per swap (see the fee grid at https://trnch.fun/bot), already deducted from the quotes. Docs: https://trnch.fun/bot

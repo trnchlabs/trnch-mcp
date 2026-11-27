@@ -3,14 +3,14 @@
 ElizaOS plugin to trade new Robinhood Chain tokens through [TRNCH](https://trnch.fun).
 
 - **The Heat**: new tokens ranked live a few seconds after their pool is created.
-- **TIA**: screens every launch first. Rugs, honeypots, scam contracts, heavy sell taxes and copycats are kept out, and TRNCH refuses to trade them.
-- **Best route**: each swap is quoted across six routers (KyberSwap, LI.FI, Uniswap, 0x, SushiSwap, 1inch).
-- **Non-custodial**: every transaction is sent by the agent's own wallet. 0.5% fee per swap, already deducted from the quotes.
+- **Screening**: Trnch screens every launch first. Rugs, honeypots, scams and copycats are kept out, and TRNCH refuses to trade them.
+- **Best route**: each swap is quoted across eight routers (KyberSwap, LI.FI, Uniswap, 0x, SushiSwap, 1inch, Velora, Nordstern).
+- **Non-custodial**: every transaction is sent by the agent's own wallet. 0.25% standard fee per swap (see the fee grid at https://trnch.fun/bot), already deducted from the quotes.
 
 ## Install
 
 ```bash
-elizaos plugins add github:isonips/plugin-trnch
+elizaos plugins add github:trnchlabs/plugin-trnch
 ```
 
 Character file:
@@ -36,9 +36,9 @@ The wallet needs 10 USDG or 0.004 ETH on Robinhood Chain to get a key, plus USDG
 |---|---|
 | `TRNCH_STATS` | Live numbers for the last 24 hours: tokens spotted, kept out, rugs detected, median detection delay. |
 | `TRNCH_HEAT` | The live feed of screened launches, each token as an id. |
-| `TRNCH_BUY` | "buy $25 of `<id or address>`": best of six routers, paid in USDG. |
+| `TRNCH_BUY` | "buy $25 of `<id or address>`": best of eight routers, paid in USDG. |
 | `TRNCH_SELL` | "sell 50% of `<id or address>`" (default 100%), for USDG. |
 
 The `TRNCH_HEAT` provider puts the top 10 of the Heat, with ids, in the agent's context.
 
-Also available as an MCP server: https://github.com/isonips/trnch-mcp. Docs: https://trnch.fun/bot
+Also available as an MCP server: https://github.com/trnchlabs/trnch-mcp. Docs: https://trnch.fun/bot

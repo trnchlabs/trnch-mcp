@@ -1,12 +1,12 @@
 # TRNCH Action Provider
 
-Trade new Robinhood Chain tokens through [TRNCH](https://trnch.fun): a live feed of launches screened by TIA (rugs, honeypots, scam contracts, heavy sell taxes and copycats kept out) and the best route across six routers. Non-custodial: every transaction is sent by your wallet.
+Trade new Robinhood Chain tokens through [TRNCH](https://trnch.fun): a live feed of launches screened by Trnch (rugs, honeypots, scams and copycats kept out) and the best route across eight routers. Non-custodial: every transaction is sent by your wallet.
 
 ## Actions
 
 - `get_trnch_stats`: live numbers for the last 24 hours (tokens spotted, kept out, rugs detected, median detection delay)
 - `get_trnch_heat`: the live feed of screened launches, each token as an opaque id
-- `trnch_buy`: buy a token with USDG, best of six routers
+- `trnch_buy`: buy a token with USDG, best of eight routers
 - `trnch_sell`: sell a percent of the balance for USDG
 
 ## Configuration
@@ -23,4 +23,4 @@ Without an API key, one is created on first use by signing a message with the wa
 
 ## Network Support
 
-Robinhood Chain (chainId 4663) only. 0.5% fee per swap, already deducted from the quotes. Docs: https://trnch.fun/bot
+Robinhood Chain (chainId 4663) only. 0.25% standard fee per swap (see the fee grid at https://trnch.fun/bot), already deducted from the quotes. Docs: https://trnch.fun/bot

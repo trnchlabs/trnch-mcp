@@ -16,7 +16,7 @@ const heatLines = (heat: HeatToken[]) =>
 const stats: Action = {
   name: "TRNCH_STATS",
   similes: ["TRNCH_NUMBERS", "RUGS_DETECTED"],
-  description: "Get TRNCH live numbers for the last 24 hours on Robinhood Chain: tokens spotted, kept out as High risk by TIA, rugs detected, median detection delay.",
+  description: "Get TRNCH live numbers for the last 24 hours on Robinhood Chain: tokens spotted, kept out as High risk by Trnch, rugs detected, median detection delay.",
   validate: async () => true,
   handler: async (_runtime, _message, _state, _options, callback) => {
     try {
@@ -39,7 +39,7 @@ const stats: Action = {
 const heat: Action = {
   name: "TRNCH_HEAT",
   similes: ["NEW_TOKENS", "HOT_TOKENS", "ROBINHOOD_CHAIN_LAUNCHES"],
-  description: "Get the TRNCH Heat: new Robinhood Chain tokens screened by TIA (rugs, honeypots, scam contracts, heavy sell taxes and copycats kept out), ranked live. Each token has an id for TRNCH_BUY / TRNCH_SELL.",
+  description: "Get the TRNCH Heat: new Robinhood Chain tokens screened by Trnch (rugs, honeypots, scams and copycats kept out), ranked live. Each token has an id for TRNCH_BUY / TRNCH_SELL.",
   validate: hasWallet,
   handler: async (runtime, _message, _state, _options, callback) => {
     try {
@@ -62,7 +62,7 @@ const heat: Action = {
 const buy: Action = {
   name: "TRNCH_BUY",
   similes: ["BUY_TOKEN", "APE", "SWAP_USDG"],
-  description: "Buy a Robinhood Chain token through TRNCH with USDG: needs a Heat id or a token address and a dollar amount. Best route across six routers, sent from the agent wallet. Tokens kept out by TIA are refused. 0.5% fee.",
+  description: "Buy a Robinhood Chain token through TRNCH with USDG: needs a Heat id or a token address and a dollar amount. Best route across eight routers, sent from the agent wallet. Tokens kept out by Trnch are refused. 0.25% standard fee.",
   validate: hasWallet,
   handler: async (runtime, message, _state, _options, callback) => {
     const token = tokenOf(textOf(message));
@@ -88,7 +88,7 @@ const buy: Action = {
 const sell: Action = {
   name: "TRNCH_SELL",
   similes: ["SELL_TOKEN", "TAKE_PROFIT", "EXIT_POSITION"],
-  description: "Sell a Robinhood Chain token for USDG through TRNCH: a Heat id or token address and a percent of the balance (default 100%). Best route across six routers, sent from the agent wallet. 0.5% fee.",
+  description: "Sell a Robinhood Chain token for USDG through TRNCH: a Heat id or token address and a percent of the balance (default 100%). Best route across eight routers, sent from the agent wallet. 0.25% standard fee.",
   validate: hasWallet,
   handler: async (runtime, message, _state, _options, callback) => {
     const token = tokenOf(textOf(message));
@@ -119,7 +119,7 @@ const heatProvider: Provider = {
   get: async (runtime) => {
     try {
       const body = await trnchRequest("/heat", {}, await trnchKey(runtime));
-      return { text: body.heat?.length ? `TRNCH Heat (screened by TIA):\n${heatLines(body.heat)}` : "", data: { heat: body.heat ?? [] } };
+      return { text: body.heat?.length ? `TRNCH Heat (screened by Trnch):\n${heatLines(body.heat)}` : "", data: { heat: body.heat ?? [] } };
     } catch {
       return { text: "" };
     }
@@ -128,7 +128,7 @@ const heatProvider: Provider = {
 
 export const trnchPlugin: Plugin = {
   name: "trnch",
-  description: "Trade new Robinhood Chain tokens through TRNCH: live feed of launches screened by TIA, best route across six routers, non-custodial.",
+  description: "Trade new Robinhood Chain tokens through TRNCH: live feed of launches screened by Trnch, best route across eight routers, non-custodial.",
   actions: [stats, heat, buy, sell],
   providers: [heatProvider],
 };
