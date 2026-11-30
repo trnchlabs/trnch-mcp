@@ -1,5 +1,7 @@
 # Trnch: Robinhood Chain rug checker and MCP server
 
+[![Trnch on HEY Research Lab](https://heyresearch.xyz/api/badge/trnch)](https://heyresearch.xyz/project/trnch?utm_source=badge&utm_medium=readme)
+
 [![TRNCH MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/fun.trnch/trnch/badges/score.svg)](https://glama.ai/mcp/connectors/fun.trnch/trnch)
 
 **Robinhood Chain MCP server for AI agents: rug checker, wallet scan, alerts, Earn and best-route swaps.** Check and trade Robinhood Chain tokens (chainId 4663) from your agent through [TRNCH](https://trnch.fun): a non-custodial trading terminal with a live feed of screened launches.
