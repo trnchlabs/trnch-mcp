@@ -11,7 +11,7 @@
 - **The Heat**: new tokens, ranked live a few seconds after their pool is created.
 - **Alerts**: a signed webhook when a token a wallet holds is newly flagged.
 - **Earn**: lend and borrow USDG on Morpho markets on Robinhood Chain. Rates are variable and liquidation applies.
-- **Best route**: each swap is quoted across eight routers (KyberSwap, LI.FI, Uniswap, 0x, SushiSwap, 1inch, Velora, Nordstern). The best return is built as a transaction your wallet signs. TRNCH never holds funds or keys.
+- **Best route**: each swap is quoted across nine routers (KyberSwap, LI.FI, Uniswap, 0x, SushiSwap, 1inch, Velora, Nordstern, FlowRouter). The best return is built as a transaction your wallet signs. TRNCH never holds funds or keys.
 
 Live numbers, no key: <https://trnch.fun/api/bot/v1/stats>.
 
@@ -52,6 +52,18 @@ Stdio-only client: run the bridge (Node 18+, no dependencies), or `docker build 
 }
 ```
 
+## Elysium
+
+The same server runs on Elysium (chainId 99901, gas HYPE):
+
+```
+https://trnch.fun/elysium/api/mcp
+```
+
+Without a key: `trnch_check` (facts read on chain: sell test at two sizes, launch hook fee, liquidity, creator launches, launchpad, forced transfer check; facts, never a verdict), `trnch_scan_wallet`, `trnch_top_volume`, `trnch_stats` and `trnch_quote` (best of five routers: Uniswap, KyberSwap, LI.FI, Nordstern, 0x). With a key: `trnch_buy`, `trnch_sell` and `trnch_confirm`. Trnch runs no rug screen on this chain.
+
+Stdio bridge: set `"TRNCH_CHAIN": "elysium"` in `env`.
+
 ## Agent frameworks
 
 Ready-made integrations in [`integrations/`](integrations): an [ElizaOS plugin](integrations/eliza), a [GOAT SDK plugin](integrations/goat) and a [Coinbase AgentKit action provider](integrations/agentkit). Each one reads the Heat, buys and sells from the agent's own wallet, and creates the API key by wallet signature. Shipping an agent to others? Set your TRNCH referral code (`ref` / `TRNCH_REF`): every swap made with a key it creates pays you 25% of the TRNCH fee, for life.
@@ -64,7 +76,7 @@ Ready-made integrations in [`integrations/`](integrations): an [ElizaOS plugin](
 | `trnch_scan_wallet` | no | Checks every ERC-20 a wallet holds in one call, flagged tokens first, with `canSell` and a sell hint |
 | `trnch_top_24h` | no | Best tokens that entered the Heat in the last 24 hours |
 | `trnch_stats` | no | Live public numbers for the last 24 hours |
-| `trnch_quote` | no | Quote a pair across eight routers, net of the Trnch fee |
+| `trnch_quote` | no | Quote a pair across nine routers, net of the Trnch fee |
 | `earn_markets` | no | Morpho markets lending USDG on Robinhood Chain, and the USDG vaults when open |
 | `earn_position` | no | Earn positions of a wallet, read on chain |
 | `earn_quote` | no | Summary of a borrow, a deposit or a Multiply before building it |
@@ -107,6 +119,7 @@ See [`examples/agent.ts`](examples/agent.ts) for a full example: key, Heat, buy,
 ## Links
 
 - Agents: <https://trnch.fun/agents>
+- Elysium agents: <https://trnch.fun/elysium/agents>
 - Docs: <https://docs.trnch.fun>
 - Contracts: <https://github.com/trnchlabs/trnch-contracts>
 - Bot API docs: <https://trnch.fun/bot>

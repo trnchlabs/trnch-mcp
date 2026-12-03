@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 // Stdio bridge to the hosted TRNCH MCP server (https://trnch.fun/api/mcp).
 // For clients that only speak stdio. No dependencies, Node 18+.
-// Optional env: TRNCH_API_KEY (sent as Authorization: Bearer), TRNCH_MCP_URL.
+// Optional env: TRNCH_API_KEY (sent as Authorization: Bearer), TRNCH_CHAIN (robinhood or elysium), TRNCH_MCP_URL.
 import { createInterface } from "node:readline";
 
-const URL_ = process.env.TRNCH_MCP_URL || "https://trnch.fun/api/mcp";
+const CHAIN_URLS = { robinhood: "https://trnch.fun/api/mcp", elysium: "https://trnch.fun/elysium/api/mcp" };
+const URL_ = process.env.TRNCH_MCP_URL || CHAIN_URLS[(process.env.TRNCH_CHAIN || "robinhood").toLowerCase()] || CHAIN_URLS.robinhood;
 const KEY = process.env.TRNCH_API_KEY || "";
 
 const send = (msg) => process.stdout.write(JSON.stringify(msg) + "\n");
