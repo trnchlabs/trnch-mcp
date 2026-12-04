@@ -1,6 +1,6 @@
 {
   "name": "trnch-mcp",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "Robinhood Chain and Elysium MCP server for AI agents: rug and honeypot checks, wallet scan, alerts, Earn and the best route across nine routers. Non-custodial.",
   "type": "module",
   "bin": {
