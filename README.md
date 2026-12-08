@@ -6,6 +6,16 @@
 
 **Robinhood Chain MCP server for AI agents: rug checker, wallet scan, alerts, Earn and best-route swaps.** Check and trade Robinhood Chain tokens (chainId 4663) from your agent through [TRNCH](https://trnch.fun): a non-custodial trading terminal with a live feed of screened launches.
 
+## Quick start
+
+Add `https://trnch.fun/api/mcp` as a remote MCP server in Claude, Cursor or any MCP client, then ask: "Check this Robinhood Chain token: 0x...". No key, no wallet. Or from a terminal, the live numbers:
+
+```
+curl https://trnch.fun/api/bot/v1/stats
+```
+
+## What it does
+
 - **Rug checker**: `trnch_check` tells any agent, without a key, whether a Robinhood Chain token is kept out by Trnch and its public risk category. A signal, never a guarantee. Every decision is public at <https://trnch.fun/tia>.
 - **Wallet scan**: `trnch_scan_wallet` checks everything a wallet holds, no key.
 - **The Heat**: new tokens, ranked live a few seconds after their pool is created.
