@@ -36,7 +36,7 @@ Claude Desktop, Cursor or any MCP client that supports remote servers:
 }
 ```
 
-The free tools and the two `trnch_register` tools work without a key.
+The free tools and the two `trnch_register` tools work without a key. Without a key, `trnch_buy` and `trnch_sell` return a `signUrl`: the Trnch trade page with the token, side and amount already filled in, for the user to connect a wallet and sign. Robinhood Chain only.
 
 Stdio-only client: run the bridge (Node 18+, no dependencies), or `docker build -t trnch-mcp .`
 
