@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "fun.trnch/trnch",
-  "title": "TRNCH",
-  "description": "Robinhood Chain rug checker, wallet scan, alerts, Earn and best-route swaps for AI agents, also on Elysium. Non-custodial.",
+  "title": "Trnch",
+  "description": "Swap on Robinhood Chain from AI agents: best of 9 routers, rug check, new launches. Non-custodial.",
   "version": "1.3.0",
   "websiteUrl": "https://trnch.fun/bot",
   "remotes": [
