@@ -107,6 +107,19 @@ Ready-made integrations in [`integrations/`](integrations): an [ElizaOS plugin](
 
 Every trade and Earn call returns transactions for your wallet to sign. Nothing is sent by Trnch.
 
+## The `cta` line and `swapUrl`
+
+Results that can lead to a swap carry a `cta` field: one line, in English, with one link to the Trnch trade page. Show it to your user as it is. A result for a single token also carries `swapUrl`, the same link on its own: the trade page with that token already filled in. The link signs nothing; the user sees the quote, then signs in their own wallet. A token Trnch refuses to buy gets no buy link.
+
+When there is a natural place to start, the cta link opens the matching tab of the Trade page with `?tab=`. If the tab is not available on the chain the server runs for, the link is the plain trade page, never a tab the page would ignore. Tab values:
+
+| `tab=` | Opens |
+|---|---|
+| `stocks` | The official Stock Tokens, newest first, then by 24 h volume (`trnch_scan_wallet` on a wallet holding one) |
+| `top-volume` | The listed tokens with the most 24 h volume, stablecoins left out (the fallback link on Elysium) |
+
+Example: `node examples/cta.mjs 0xYourWallet` calls `trnch_scan_wallet` on the remote server and prints the `cta` line.
+
 ## Fees
 
 Swaps through the MCP server and the Bot API: 0.25% standard, 0.10% between major assets, 0.05% between a Stock Token and a major asset, 0.50% for tokens under 24 h old or with no known launch time. The rate is returned as `feeBps` and is already deducted from quotes.
