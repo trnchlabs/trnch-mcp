@@ -3,7 +3,7 @@
   "name": "fun.trnch/trnch",
   "title": "Trnch",
   "description": "Swap on Robinhood Chain from AI agents: best of 9 routers, rug check, new launches. Non-custodial.",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "websiteUrl": "https://trnch.fun/bot",
   "remotes": [
     {

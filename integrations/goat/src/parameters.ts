@@ -20,6 +20,12 @@ export class GetHeatParameters extends createToolParameters(
     }),
 ) {}
 
+export class GetTopVolumeParameters extends createToolParameters(
+    z.object({
+        limit: z.number().int().min(1).max(20).optional().describe("How many tokens, 1 to 20. Default 10."),
+    }),
+) {}
+
 export class BuyParameters extends createToolParameters(
     z.object({
         tokenId: z.string().optional().describe("Opaque token id from trnch_get_heat. Use this or token."),

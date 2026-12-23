@@ -1,6 +1,6 @@
 import { Tool } from "@goat-sdk/core";
 import { EVMWalletClient } from "@goat-sdk/wallet-evm";
-import { BuyParameters, EmptyParameters, GetHeatParameters, SellParameters } from "./parameters";
+import { BuyParameters, EmptyParameters, GetHeatParameters, GetTopVolumeParameters, SellParameters } from "./parameters";
 
 const API = "https://trnch.fun/api/bot/v1";
 
@@ -77,9 +77,18 @@ export class TrnchService {
     }
 
     @Tool({
+        name: "trnch_get_top_volume",
+        description:
+            "Get the Robinhood Chain tokens with the most 24-hour volume, the same list as the Top volume tab of trnch Trade: stablecoins and Stock Tokens left out, with volume, liquidity, a swapUrl and a cta line per token. A volume ranking, not a recommendation. No key needed. Show the cta line to the user when it is there.",
+    })
+    async getTopVolume(_walletClient: EVMWalletClient, parameters: GetTopVolumeParameters) {
+        return this.request(`/top-volume?limit=${parameters.limit ?? 10}`);
+    }
+
+    @Tool({
         name: "trnch_buy",
         description:
-            "Buy a Robinhood Chain token through TRNCH with USDG: quotes eight routers (KyberSwap, LI.FI, Uniswap, 0x, SushiSwap, 1inch, Velora, Nordstern), sends the approval if needed and the swap from this wallet, and returns the transaction hash. Tokens kept out by Trnch are refused. 0.25% standard fee, already deducted from the quote.",
+            "Buy a Robinhood Chain token through TRNCH with USDG: quotes nine routers (KyberSwap, LI.FI, Uniswap, 0x, SushiSwap, 1inch, Velora, Nordstern), sends the approval if needed and the swap from this wallet, and returns the transaction hash. Tokens kept out by Trnch are refused. 0.25% standard fee, already deducted from the quote.",
     })
     async buy(walletClient: EVMWalletClient, parameters: BuyParameters) {
         const key = await this.key(walletClient);
@@ -94,7 +103,7 @@ export class TrnchService {
     @Tool({
         name: "trnch_sell",
         description:
-            "Sell a Robinhood Chain token for USDG through TRNCH: a percent of this wallet's balance, best route across eight routers, approval and swap sent from this wallet. Returns the transaction hash. 0.25% standard fee, already deducted from the quote.",
+            "Sell a Robinhood Chain token for USDG through TRNCH: a percent of this wallet's balance, best route across nine routers, approval and swap sent from this wallet. Returns the transaction hash. 0.25% standard fee, already deducted from the quote.",
     })
     async sell(walletClient: EVMWalletClient, parameters: SellParameters) {
         const key = await this.key(walletClient);
