@@ -84,8 +84,9 @@ Ready-made integrations in [`integrations/`](integrations): an [ElizaOS plugin](
 
 | Tool | Key | What it does |
 |---|---|---|
-| `trnch_check` | no | Rug and honeypot check of any Robinhood Chain token: status, public risk category, copycat link |
-| `trnch_scan_wallet` | no | Checks every ERC-20 a wallet holds in one call, flagged tokens first, with `canSell` and a sell hint |
+| `trnch_check` | no | Rug and honeypot check of any Robinhood Chain token: status, public risk category, copycat link. A token that passes the buy screen also has `signUrl` |
+| `trnch_scan_wallet` | no | Checks every ERC-20 a wallet holds in one call, flagged tokens first, with `canSell` and a sell hint. Up to 3 holdings that pass the buy screen have `signUrl` and `cta` |
+| `trnch_swap_link` | no | Prepares a buy or a sell (token, side, amount) and returns the link for your user to sign |
 | `trnch_top_24h` | no | Best tokens that entered the Heat in the last 24 hours |
 | `trnch_stats` | no | Live public numbers for the last 24 hours |
 | `trnch_quote` | no | Quote a pair across nine routers, net of the Trnch fee |
@@ -118,7 +119,17 @@ When there is a natural place to start, the cta link opens the matching tab of t
 | `stocks` | The official Stock Tokens, newest first, then by 24 h volume (`trnch_scan_wallet` on a wallet holding one) |
 | `top-volume` | The listed tokens with the most 24 h volume, stablecoins left out (the fallback link on Elysium) |
 
-Example: `node examples/cta.mjs 0xYourWallet` calls `trnch_scan_wallet` on the remote server and prints the `cta` line.
+## From a check to a swap: `signUrl`
+
+`trnch_check` returns `signUrl` when the token passes the buy screen of `trnch_buy`. It is the Trnch trade page for that token, where your user picks the amount, connects a wallet and signs. A flagged token has no buy link. `signUrl` can also be missing when the screen could not finish: the check still stands, it only means no link was prepared. Robinhood Chain only.
+
+To fill in the amount too, or to prepare a sell, call `trnch_swap_link` with `token`, `side` and `amountUsd` or `percent`. No key is needed and nothing is bought or sold until the user signs.
+
+`node examples/check-then-buy.mjs 0xToken 25` checks a token, then prints the link for a 25 dollar buy.
+
+## Example: print the `cta` line
+
+`node examples/cta.mjs 0xYourWallet` calls `trnch_scan_wallet` on the remote server and prints the `cta` line.
 
 ## Fees
 
